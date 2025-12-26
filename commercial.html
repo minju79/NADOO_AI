@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>상가·점포 AI 분석 - 모든AI 부동산</title>
+    <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Direct CSS Links -->
+    <link rel="stylesheet" href="./src/styles/variables.css">
+    <link rel="stylesheet" href="./src/styles/global.css">
+    <link rel="stylesheet" href="./src/styles/components.css">
+    <style>
+        body {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        body.loaded {
+            opacity: 1;
+        }
+
+        .radio-group {
+            display: flex;
+            background: var(--color-gray-100);
+            border-radius: var(--radius-md);
+            padding: 4px;
+            margin-bottom: 20px;
+        }
+
+        .radio-option {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            color: var(--color-gray-700);
+            transition: all 0.2s;
+        }
+
+        .radio-option.active {
+            background: white;
+            color: var(--color-primary);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="loaded">
+    <nav
+        style="position: sticky; top: 0; background: var(--glass-bg); backdrop-filter: var(--glass-blur); border-bottom: 1px solid var(--glass-border); z-index: 100; padding: 16px 0;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <a href="./index.html" class="logo"
+                style="font-family: var(--font-heading); font-weight: 700; font-size: 1.25rem;">
+                &larr; 홈으로
+            </a>
+            <div style="font-weight: 600;">상가·점포 AI 분석</div>
+        </div>
+    </nav>
+
+    <main class="section">
+        <div class="container">
+            <div class="bento-grid">
+
+                <!-- Input Section -->
+                <div class="bento-col-12 bento-lg-col-4">
+                    <div class="glass-card" style="padding: 32px; height: 100%;">
+                        <h2 class="heading-lg" style="font-size: 1.5rem; margin-bottom: 24px;">분석할 상가 정보</h2>
+
+                        <div class="input-group">
+                            <label class="input-label">주소 / 건물명</label>
+                            <input type="text" class="input-field" placeholder="예: 첨단중앙로 123">
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">거래 유형</label>
+                            <div class="radio-group">
+                                <label class="radio-option active">
+                                    <input type="radio" name="type" checked> 임대
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="type"> 매매
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">전용 면적 (㎡)</label>
+                            <input type="number" class="input-field" placeholder="예: 84">
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">희망 보증금/월세 (선택)</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="number" class="input-field" placeholder="보증금">
+                                <input type="number" class="input-field" placeholder="월세">
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 20px;">AI 분석 시작하기</button>
+                    </div>
+                </div>
+
+                <!-- Result Dashboards -->
+                <div class="bento-col-12 bento-lg-col-8">
+                    <div class="bento-grid" style="row-gap: 20px;">
+
+                        <!-- Yield & Risk -->
+                        <div class="bento-col-12 bento-md-col-6">
+                            <div class="glass-card"
+                                style="padding: 24px; height: 100%; border-left: 4px solid var(--color-accent);">
+                                <h3 class="input-label">💰 예상 수익률</h3>
+                                <div
+                                    style="font-size: 2.5rem; font-weight: 700; color: var(--color-gray-900); margin: 10px 0;">
+                                    4.8% <span
+                                        style="font-size: 1rem; color: var(--color-gray-400); font-weight: 400;">/
+                                        연</span>
+                                </div>
+                                <p class="sub-text" style="font-size: 0.9rem;">주변 평균(4.2%)보다 높은 수준입니다.</p>
+                            </div>
+                        </div>
+
+                        <div class="bento-col-12 bento-md-col-6">
+                            <div class="glass-card"
+                                style="padding: 24px; height: 100%; border-left: 4px solid #22c55e;">
+                                <h3 class="input-label">🛡 공실 리스크</h3>
+                                <div style="font-size: 2.5rem; font-weight: 700; color: #22c55e; margin: 10px 0;">
+                                    낮음
+                                </div>
+                                <p class="sub-text" style="font-size: 0.9rem;">배후 수요가 탄탄하여 안정적입니다.</p>
+                            </div>
+                        </div>
+
+                        <!-- Price Range -->
+                        <div class="bento-col-12">
+                            <div class="glass-card" style="padding: 24px;">
+                                <h3 class="input-label">⚖️ 적정 시세 범위</h3>
+                                <div
+                                    style="background: var(--color-gray-50); height: 60px; border-radius: 50px; position: relative; margin: 30px 0; display: flex; align-items: center;">
+                                    <div
+                                        style="position: absolute; left: 10%; right: 10%; height: 100%; background: linear-gradient(90deg, rgba(37,99,235,0.1), rgba(37,99,235,0.2)); border-radius: 50px;">
+                                    </div>
+                                    <div
+                                        style="position: absolute; left: 40%; transform: translateX(-50%); top: -25px; font-weight: 600; color: var(--color-gray-700);">
+                                        5.2억</div>
+                                    <div
+                                        style="position: absolute; right: 40%; transform: translateX(50%); top: -25px; font-weight: 600; color: var(--color-gray-700);">
+                                        5.8억</div>
+
+                                    <!-- Marker -->
+                                    <div
+                                        style="position: absolute; left: 65%; width: 4px; height: 40px; background: var(--color-primary); top: 10px;">
+                                    </div>
+                                    <div
+                                        style="position: absolute; left: 65%; transform: translateX(-50%); bottom: -30px; font-weight: 700; color: var(--color-primary);">
+                                        5.5억 (예상)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Area Summary -->
+                        <div class="bento-col-12">
+                            <div class="glass-card" style="padding: 24px;">
+                                <h3 class="input-label" style="margin-bottom: 20px;">🏙 인근 상권 요약</h3>
+                                <ul
+                                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                                    <li style="display: flex; gap: 12px; align-items: center;">
+                                        <span
+                                            style="background: #e0f2fe; padding: 8px; border-radius: 8px; font-size: 1.2rem;">🚶</span>
+                                        <div>
+                                            <div style="font-weight: 600;">일일 유동인구</div>
+                                            <div style="font-size: 0.9rem; color: var(--color-gray-600);">약 12,000명
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li style="display: flex; gap: 12px; align-items: center;">
+                                        <span
+                                            style="background: #f3e8ff; padding: 8px; border-radius: 8px; font-size: 1.2rem;">🏪</span>
+                                        <div>
+                                            <div style="font-weight: 600;">경쟁 점포</div>
+                                            <div style="font-size: 0.9rem; color: var(--color-gray-600);">반경 500m 내 5개
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li style="display: flex; gap: 12px; align-items: center;">
+                                        <span
+                                            style="background: #ecfdf5; padding: 8px; border-radius: 8px; font-size: 1.2rem;">👥</span>
+                                        <div>
+                                            <div style="font-weight: 600;">주 거주층</div>
+                                            <div style="font-size: 0.9rem; color: var(--color-gray-600);">3040 직장인</div>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div style="text-align: right; margin-top: 30px;">
+                        <a href="https://open.kakao.com/o/spfAOg8h" target="_blank" class="btn btn-primary"
+                            style="font-size: 1.1rem; padding: 16px 32px; text-decoration: none; display: inline-block;">이
+                            상가로 투자 상담 받기</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+    <script>
+        // Simple Interaction Logic for Radio Buttons
+        document.querySelectorAll('.radio-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.radio-option').forEach(o => o.classList.remove('active'));
+                // Uncheck all radios
+                document.querySelectorAll('input[name="type"]').forEach(r => r.checked = false);
+
+                option.classList.add('active');
+                option.querySelector('input').checked = true;
+            });
+        });
+
+        // Commercial Analysis Logic
+        const analyzeBtn = document.querySelector('.btn-primary');
+        const resultSection = document.querySelector('.bento-lg-col-8'); // The result area
+        const inputAddress = document.querySelector('input[placeholder="예: 첨단중앙로 123"]');
+
+        // Hide results initially
+        if (resultSection) {
+            resultSection.style.display = 'none';
+        }
+
+        analyzeBtn.addEventListener('click', () => {
+            const addr = inputAddress.value.trim();
+            if (!addr) {
+                alert('분석할 주소를 입력해주세요.');
+                return;
+            }
+
+            // Simulate Loading
+            analyzeBtn.textContent = "AI 분석중...";
+            analyzeBtn.disabled = true;
+
+            setTimeout(() => {
+                analyzeBtn.textContent = "AI 분석 시작하기";
+                analyzeBtn.disabled = false;
+
+                // Show Results
+                if (resultSection) {
+                    resultSection.style.display = 'block';
+
+                    // Scroll to results
+                    resultSection.scrollIntoView({ behavior: 'smooth' });
+
+                    // Visual update (Mock)
+                    alert(`'${addr}' 상권 분석이 완료되었습니다.\n예상 수익률과 공실 리스크를 확인하세요.`);
+                }
+            }, 1000); // 1 second delay
+        });
+    </script>
+</body>
+
+</html>

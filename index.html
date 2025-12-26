@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>모든AI 부동산중개사무소 - 데이터로 보는 부동산</title>
+  <meta name="description" content="AI가 실거래, 시세, 미래전망까지 자동 분석해 드립니다. 광주·전남 중심 데이터 기반 부동산 중개." />
+  <link rel="stylesheet" as="style" crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Direct CSS Links for immediate rendering without server -->
+  <link rel="stylesheet" href="./src/styles/variables.css">
+  <link rel="stylesheet" href="./src/styles/global.css">
+  <link rel="stylesheet" href="./src/styles/components.css">
+</head>
+
+<body>
+  <!-- Navbar (Glass) -->
+  <nav style="position: fixed; top: 0; width: 100%; z-index: 100; padding: 20px 0;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+      <div class="logo"
+        style="font-family: var(--font-heading); font-weight: 700; font-size: 1.25rem; color: var(--color-gray-900);">
+        모든AI <span style="color: var(--color-primary);">Real Estate</span>
+      </div>
+      <!-- Simple Menu for now -->
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="section" style="padding-top: 120px; padding-bottom: 40px;">
+      <div class="container">
+        <div style="max-width: 800px; margin: 0 auto; text-align: center; margin-bottom: 60px;">
+          <p style="color: var(--color-primary); font-weight: 600; margin-bottom: 16px; letter-spacing: 0.05em;">
+            AI-POWERED REAL ESTATE</p>
+          <h1 class="heading-xl" style="margin-bottom: 24px;">
+            AI가 <span class="text-gradient">실거래·시세·미래전망</span>까지<br>
+            자동 분석해 드립니다.
+          </h1>
+          <p class="sub-text" style="max-width: 600px; margin: 0 auto;">
+            광주 데이터를 읽는 <strong>모든AI 부동산중개사무소</strong><br>
+            복잡한 부동산 데이터, AI가 3초 만에 정리해 드립니다.
+          </p>
+        </div>
+
+        <!-- 3 Main Cards (Bento Grid) -->
+        <div class="bento-grid" style="margin-bottom: 40px;">
+          <!-- Report Card -->
+          <div class="bento-col-4">
+            <a href="./report.html" class="feature-card">
+              <div>
+                <div class="feature-icon">📊</div>
+                <h3 class="heading-lg" style="font-size: 1.5rem; margin-bottom: 12px;">단지별 AI 리포트</h3>
+                <p class="sub-text" style="font-size: 1rem;">현재 시세부터 미래 가격 추이까지, AI가 분석한 리포트를 확인하세요.</p>
+              </div>
+              <div style="margin-top: 24px; font-weight: 600; color: var(--color-primary);">리포트 보기 &rarr;</div>
+            </a>
+          </div>
+
+          <!-- Commercial Card -->
+          <div class="bento-col-4">
+            <a href="./commercial.html" class="feature-card">
+              <div>
+                <div class="feature-icon">🏢</div>
+                <h3 class="heading-lg" style="font-size: 1.5rem; margin-bottom: 12px;">상가·점포 AI 분석</h3>
+                <p class="sub-text" style="font-size: 1rem;">예상 수익률과 공실 리스크, 상권 분석을 통해 성공적인 투자를 돕습니다.</p>
+              </div>
+              <div style="margin-top: 24px; font-weight: 600; color: var(--color-primary);">상가 분석하기 &rarr;</div>
+            </a>
+          </div>
+
+          <!-- Consult Card -->
+          <div class="bento-col-4">
+            <a href="./consult.html" class="feature-card" style="border-color: var(--color-primary);">
+              <div>
+                <div class="feature-icon" style="background: var(--color-primary); color: white;">💬</div>
+                <h3 class="heading-lg" style="font-size: 1.5rem; margin-bottom: 12px;">AI 상담 · 카카오톡</h3>
+                <p class="sub-text" style="font-size: 1rem;">AI 분석 결과를 바탕으로 전문 중개사가 직접 상담해 드립니다.</p>
+              </div>
+              <div style="margin-top: 24px; font-weight: 600; color: var(--color-primary);">상담 연결하기 &rarr;</div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Property Action Section -->
+        <div class="bento-grid">
+          <!-- Submit Property -->
+          <div class="bento-col-6">
+            <div class="glass-card"
+              style="padding: 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+              <div>
+                <h3 class="heading-lg" style="font-size: 1.5rem; margin-bottom: 8px;">내 매물 AI에게 맡기기</h3>
+                <p class="sub-text" style="font-size: 0.95rem;">AI가 시세 분석과 함께 매물 접수를 도와드립니다.</p>
+              </div>
+              <!-- Link to be provided later -->
+              <a href="https://forms.gle/2So65D8D7Paybsug9" target="_blank" class="btn btn-primary">매물 접수하기</a>
+            </div>
+          </div>
+
+          <!-- Find Property -->
+          <div class="bento-col-6">
+            <div class="glass-card"
+              style="padding: 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+              <div>
+                <h3 class="heading-lg" style="font-size: 1.5rem; margin-bottom: 8px;">AI로 매물 찾기</h3>
+                <p class="sub-text" style="font-size: 0.95rem;">지역·예산만 입력하면 AI가 딱 맞는 매물을 추천합니다.</p>
+              </div>
+              <!-- Link to be provided later -->
+              <a href="#" class="btn btn-secondary">매물 찾기</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer / Office Info -->
+    <footer style="background: white; border-top: 1px solid var(--color-gray-200); padding: 60px 0; margin-top: 60px;">
+      <div class="container">
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px;">
+          <div>
+            <h4 style="font-weight: 700; font-size: 1.25rem; margin-bottom: 16px;">모든AI 부동산중개사무소</h4>
+            <p class="sub-text" style="font-size: 0.9rem; max-width: 400px; margin-bottom: 24px;">
+              데이터를 기반으로 투명하고 과학적인 부동산 중개를 지향합니다.<br>
+              실거래가 분석, 상권 리포트, 미래 가치 전망까지 한번에 확인하세요.
+            </p>
+            <div style="display: flex; gap: 12px;">
+              <span
+                style="background: var(--color-gray-100); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">#광주부동산</span>
+              <span
+                style="background: var(--color-gray-100); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">#AI분석</span>
+            </div>
+          </div>
+          <div style="font-size: 0.9rem; color: var(--color-gray-700);">
+            <p><strong>상호:</strong> 모든AI 부동산중개사무소</p>
+            <p><strong>대표:</strong> 오민주 | <strong>등록번호:</strong> 29200-2024-00108</p>
+            <p><strong>주소:</strong> 광주광역시 광산구 첨단중앙로 170번길 12, 2층</p>
+            <p><strong>연락처:</strong> 010-3973-4338</p>
+          </div>
+        </div>
+        <div style="margin-top: 40px; text-align: center; font-size: 0.8rem; color: var(--color-gray-400);">
+          &copy; 2025 모든AI 부동산중개사무소. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./src/js/chatbot.js"></script>
+</body>
+
+</html>

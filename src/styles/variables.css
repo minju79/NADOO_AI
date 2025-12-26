@@ -1,0 +1,55 @@
+:root {
+    /* 
+     * 2026 Future Tech Palette 
+     * Concept: Trust (Deep Slate) + AI (Neon Blue/Purple) + Cleanliness (White/Silver)
+     */
+    --color-bg-main: #f8fafc; /* Light tech background */
+    --color-bg-mesh: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                     radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                     radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+    
+    /* Primary Colors */
+    --color-primary: #2563eb; /* Strong Blue for Trust */
+    --color-primary-glow: #60a5fa; /* Lighter Glow */
+    --color-accent: #7c3aed; /* Violet/Purple for AI vibe */
+    --color-dark: #0f172a; /* Deep Slate */
+    --color-light: #ffffff;
+    --color-gray-50: #f9fafb;
+    --color-gray-100: #f3f4f6;
+    --color-gray-200: #e5e7eb;
+    --color-gray-400: #9ca3af;
+    --color-gray-700: #374151;
+    --color-gray-900: #111827;
+
+    /* Glassmorphism Layers */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+    --glass-blur: blur(12px);
+
+    /* Typography */
+    --font-main: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --font-heading: 'Outfit', var(--font-main); /* Slightly technical heading font */
+
+    /* Spacing & Radius */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    
+    /* Transitions */
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Mode Support (Future verification needed) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-bg-main: #0f172a;
+        --glass-bg: rgba(30, 41, 59, 0.7);
+        --glass-border: rgba(255, 255, 255, 0.1);
+        --color-gray-900: #f9fafb;
+        --color-gray-700: #e5e7eb;
+        --color-gray-50: #1e293b;
+    }
+}

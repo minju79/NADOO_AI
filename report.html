@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>단지별 AI 리포트 - 모든AI 부동산</title>
+    <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Direct CSS Links -->
+    <link rel="stylesheet" href="./src/styles/variables.css">
+    <link rel="stylesheet" href="./src/styles/global.css">
+    <link rel="stylesheet" href="./src/styles/components.css">
+    <style>
+        /* Embedded simple logic for demo purposes, fully moved to src/main.js in production */
+        body {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        body.loaded {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="loaded">
+    <nav
+        style="position: sticky; top: 0; background: var(--glass-bg); backdrop-filter: var(--glass-blur); border-bottom: 1px solid var(--glass-border); z-index: 100; padding: 16px 0;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <a href="./index.html" class="logo"
+                style="font-family: var(--font-heading); font-weight: 700; font-size: 1.25rem;">
+                &larr; 홈으로
+            </a>
+            <div style="font-weight: 600;">단지별 AI 리포트</div>
+        </div>
+    </nav>
+
+    <main class="section">
+        <div class="container">
+            <!-- Search Section -->
+            <div class="glass-card" style="padding: 40px; margin-bottom: 40px; text-align: center;">
+                <h1 class="heading-lg" style="margin-bottom: 16px;">아파트 시세·전망 AI 분석</h1>
+                <p class="sub-text" style="font-size: 1.1rem; margin-bottom: 32px;">
+                    "아파트 이름 또는 주소를 입력하면 AI가 <strong>실거래·시세·전망</strong>을 분석해 드립니다."
+                </p>
+                <div style="max-width: 600px; margin: 0 auto; position: relative;">
+                    <input type="text" class="input-field" placeholder="예: 광주 광산구 쌍암동 첨단 현대힐스테이트 84㎡"
+                        style="padding-right: 140px; padding-left: 24px; font-size: 1.1rem;">
+                    <button class="btn btn-primary"
+                        style="position: absolute; right: 6px; top: 6px; padding: 10px 24px;">리포트 보기</button>
+                </div>
+            </div>
+
+            <!-- Result Section (Bento Grid) -->
+            <!-- Using static mock data for visuals -->
+            <div class="bento-grid" id="report-result">
+
+                <!-- Card 1: Current Price & 3 Recent Transactions -->
+                <div class="bento-col-12 bento-md-col-6 bento-lg-col-4">
+                    <div class="glass-card" style="padding: 24px; height: 100%;">
+                        <h3 class="input-label" style="margin-bottom: 16px; color: var(--color-primary);">📉 현재 시세 & 최근
+                            실거래</h3>
+                        <div
+                            style="font-size: 2rem; font-weight: 700; color: var(--color-gray-900); margin-bottom: 4px;">
+                            4억 5,000만</div>
+                        <p class="sub-text" style="font-size: 0.9rem; margin-bottom: 24px;">최근 실거래 기준 예상 시세</p>
+
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <div
+                                style="background: rgba(255,255,255,0.5); border-radius: 8px; padding: 10px; display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 0.9rem; color: var(--color-gray-600);">25.12.01 (12층)</span>
+                                <span style="font-weight: 600;">4억 5,000만</span>
+                            </div>
+                            <div
+                                style="background: rgba(255,255,255,0.5); border-radius: 8px; padding: 10px; display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 0.9rem; color: var(--color-gray-600);">25.11.15 (8층)</span>
+                                <span style="font-weight: 600;">4억 4,800만</span>
+                            </div>
+                            <div
+                                style="background: rgba(255,255,255,0.5); border-radius: 8px; padding: 10px; display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 0.9rem; color: var(--color-gray-600);">25.11.02 (15층)</span>
+                                <span style="font-weight: 600;">4억 5,200만</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: 6mo/1yr Trend -->
+                <div class="bento-col-12 bento-md-col-6 bento-lg-col-4">
+                    <div class="glass-card" style="padding: 24px; height: 100%;">
+                        <h3 class="input-label" style="margin-bottom: 16px; color: var(--color-primary);">📊 6개월/1년 가격
+                            추이</h3>
+                        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 30px;">
+                            <div
+                                style="background: #fee2e2; padding: 12px; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; color: #ef4444; font-size: 1.5rem;">
+                                ↗</div>
+                            <div>
+                                <div style="font-size: 1.25rem; font-weight: 700; color: #ef4444;">약 3.5% 상승</div>
+                                <span class="sub-text" style="font-size: 0.9rem;">지난 1년 데이터 기준</span>
+                            </div>
+                        </div>
+
+                        <!-- Simple Trend Visualization -->
+                        <div
+                            style="position: relative; height: 100px; border-left: 2px solid var(--color-gray-200); border-bottom: 2px solid var(--color-gray-200); display: flex; align-items: flex-end; padding-left: 10px; gap: 15%;">
+                            <div
+                                style="width: 20%; height: 40%; background: var(--color-gray-300); border-radius: 4px 4px 0 0;">
+                            </div>
+                            <div
+                                style="width: 20%; height: 60%; background: var(--color-primary-glow); border-radius: 4px 4px 0 0;">
+                            </div>
+                            <div
+                                style="width: 20%; height: 85%; background: var(--color-primary); border-radius: 4px 4px 0 0;">
+                            </div>
+                        </div>
+                        <div
+                            style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.8rem; color: var(--color-gray-600); padding-left: 10px;">
+                            <span>1년 전</span>
+                            <span>6개월 전</span>
+                            <span>현재</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Comparison -->
+                <div class="bento-col-12 bento-md-col-12 bento-lg-col-4">
+                    <div class="glass-card" style="padding: 24px; height: 100%; position: relative;">
+                        <h3 class="input-label" style="margin-bottom: 16px; color: var(--color-primary);">🏘 비교 분석
+                            (쌍암동·광산구)</h3>
+
+                        <div style="margin-bottom: 24px;">
+                            <p class="sub-text" style="font-size: 0.9rem;">쌍암동 84㎡ 평균 시세 대비</p>
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--color-primary);">+5% 높음</div>
+                        </div>
+
+                        <div style="margin-bottom: 24px;">
+                            <p class="sub-text" style="font-size: 0.9rem;">광산구 전체 평균 대비</p>
+                            <div style="font-size: 1.5rem; font-weight: 600; color: var(--color-primary-glow);">+12% 높음
+                            </div>
+                        </div>
+
+                        <div
+                            style="background: rgba(37, 99, 235, 0.1); padding: 16px; border-radius: 12px; color: var(--color-primary);">
+                            <span style="font-size: 1.2rem; margin-right: 4px;">💡</span>
+                            <strong>AI 한 줄 평가</strong><br>
+                            "주변 단지 대비 가격 방어력이 우수하며, 최근 6개월 거래량이 증가 추세입니다."
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: flex; gap: 16px; justify-content: center; margin-top: 60px; flex-wrap: wrap;">
+                <button class="btn btn-secondary" onclick="alert('상세 미래 전망 리포트는 프리미엄 서비스입니다.\n상담을 통해 확인하세요.')">미래 전망 자세히
+                    보기</button>
+                <button class="btn btn-secondary" onclick="alert('비교 분석 서비스는 준비 중입니다.')">다른 단지와 비교</button>
+                <button class="btn btn-primary" onclick="location.href='./consult.html'">매도/매수 상담 신청</button>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { fetchApartmentData } from './src/js/sheetApi.js';
+
+        const searchInput = document.querySelector('.input-field');
+        const searchBtn = document.querySelector('.btn-primary');
+        const resultSection = document.getElementById('report-result');
+        const cardTitle = document.querySelector('.heading-lg');
+
+        // Cache data
+        let cachedData = [];
+        let isLoaded = false;
+
+        // Load data on page init
+        async function initData() {
+            try {
+                cachedData = await fetchApartmentData();
+                isLoaded = true;
+                console.log('Data loaded:', cachedData ? cachedData.length : 0);
+            } catch (e) {
+                console.error('Init failed', e);
+            }
+        }
+
+        initData();
+
+        const performSearch = async () => {
+            const query = searchInput.value.trim();
+            if (!query) {
+                alert('아파트 이름 또는 주소를 입력해주세요.');
+                return;
+            }
+
+            // Visual Feedback
+            const originalText = searchBtn.textContent;
+            searchBtn.textContent = '검색중...';
+            searchBtn.disabled = true;
+
+            if (!isLoaded) {
+                await initData();
+            }
+
+            // Filter
+            const results = cachedData.filter(item => {
+                const name = item.danjiName ? String(item.danjiName) : '';
+                const addr = item.sigungu ? String(item.sigungu) : '';
+                return name.includes(query) || addr.includes(query);
+            });
+
+            searchBtn.textContent = originalText;
+            searchBtn.disabled = false;
+
+            if (results.length > 0) {
+                const recent = results[0];
+
+                if (cardTitle) cardTitle.innerHTML = `'<span style="color:var(--color-primary)">${query}</span>' 분석 결과`;
+
+                updateCardA(recent);
+
+                resultSection.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert(`'${query}'에 대한 데이터가 구글 시트에 없습니다.\n\n[확인사항]\n1. 구글 시트에 데이터가 입력되었나요?\n2. 단지명에 오타가 없나요?`);
+            }
+        };
+
+        searchBtn.addEventListener('click', performSearch);
+
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+
+        function updateCardA(recent) {
+            const priceValEl = document.querySelector('#report-result .bento-col-12:nth-child(1) div[style*="font-size: 2rem"]');
+            const subTextEl = document.querySelector('#report-result .bento-col-12:nth-child(1) .sub-text');
+
+            if (priceValEl) {
+                const priceStr = String(recent.price).replace(/[^\d]/g, '');
+                const price = parseInt(priceStr);
+
+                if (!isNaN(price)) {
+                    const eok = Math.floor(price / 10000);
+                    const man = price % 10000;
+                    priceValEl.textContent = `${eok > 0 ? eok + '억 ' : ''}${man > 0 ? man + '만' : ''}`;
+                } else {
+                    priceValEl.textContent = recent.price;
+                }
+            }
+
+            if (subTextEl) {
+                let dateStr = recent.date;
+                // Simple formatter
+                if (dateStr && dateStr.length >= 10) dateStr = dateStr.substring(2, 10).replace(/-/g, '.');
+                subTextEl.textContent = `기준일: ${dateStr} (실거래 기준)`;
+            }
+        }
+    </script>
+    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./src/js/chatbot.js"></script>
+</body>
+
+</html>
